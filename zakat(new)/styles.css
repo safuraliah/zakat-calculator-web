@@ -1,0 +1,135 @@
+:root {
+    --background-color: #FFFFFF; /* White */
+    --text-color: #333333; /* Dark gray */
+    --header-color: #4CAF50; /* Green */
+    --nav-link-color: #FFFFFF; /* White */
+    --background-color-tritanomaly: #002B36; /* Dark blue */
+    --text-color-tritanomaly: #839496; /* Gray */
+    --header-color-tritanomaly: #D33682; /* Pink */
+    --nav-link-color-tritanomaly: #EEE8D5; /* Light yellow */
+    --background-color-normal: #F3E5F5; /* Light lavender */
+    --text-color-normal: #333333; /* Dark gray */
+    --header-color-normal: #800000; /* Maroon */
+    --nav-link-color-normal: white;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: var(--header-color);
+    color: var(--nav-link-color);
+    padding: 1em 0;
+    text-align: center;
+}
+
+header img {
+    max-width: 120px; /* Adjust the size as needed */
+    margin-right: 20px; /* Adjust spacing as needed */
+}
+		
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 1em;
+}
+
+nav ul li a {
+    color: var(--nav-link-color);
+    text-decoration: none;
+}
+
+.main-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 50px; /* Adjust as per your footer height */
+}
+
+.content-center {
+    text-align: center;
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 0.4em 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+form {
+    margin-bottom: 1em;
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.5em;
+}
+
+form input {
+    padding: 0.5em;
+    margin-bottom: 1em;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+body.normal {
+    --background-color: var(--background-color-normal);
+    --text-color: var(--text-color-normal);
+    --header-color: var(--header-color-normal);
+    --nav-link-color: var(--nav-link-color-normal);
+}
+
+body.tritanomaly {
+    --background-color: var(--background-color-tritanomaly);
+    --text-color: var(--text-color-tritanomaly);
+    --header-color: var(--header-color-tritanomaly);
+    --nav-link-color: var(--nav-link-color-tritanomaly);
+}
+
+.about-section {
+    margin-bottom: 20px;
+}
+
+.team-container {
+    display: flex;
+    justify-content: center; /* Center the team members horizontally */
+    gap: 20px; /* Space between the team members */
+}
+
+.team-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center; /* Center the content within each team member */
+}
+
+.team-member img {
+    width: 150px; /* Set a fixed width for the images */
+    height: 150px; /* Set a fixed height for the images */
+    border-radius: 50%;
+    object-fit: cover; /* Ensure the image covers the entire area without stretching */
+    margin-bottom: 10px;
+}
+
+.error-message {
+    color: red;
+    font-size: 0.9em;
+    display: none;
+}

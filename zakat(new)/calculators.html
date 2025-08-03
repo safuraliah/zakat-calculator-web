@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculators - Zakat Aid Society</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js" defer></script>
+	    <style>
+		body {
+			font-family: Arial, sans-serif;
+			margin: 0;
+			padding: 0;
+			background-color: var(--background-color);
+			color: var(--text-color);
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+		}
+
+		header {
+			background-color: var(--header-color);
+			color: var(--nav-link-color);
+			padding: 1em 0;
+			text-align: center;
+		}
+
+		header img {
+            max-width: 120px; /* Adjust the size as needed */
+            margin-right: 20px; /* Adjust spacing as needed */
+		}
+		
+		nav ul {
+			list-style: none;
+			padding: 0;
+		}
+
+		nav ul li {
+			display: inline;
+			margin: 0 1em;
+		}
+
+		nav ul li a {
+			color: var(--nav-link-color);
+			text-decoration: none;
+		}
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 2em;
+            padding: 2em;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .content-center {
+            display: grid;
+            gap: 2em;
+            width: 100%;
+        }
+        section {
+            background: #fff;
+            padding: 1.5em;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            border-bottom: 2px solid;
+            padding-bottom: 0.5em;
+        }
+        form {
+            margin-top: 1em;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5em;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 0.5em;
+            margin-bottom: 1em;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background:#800000;
+            color: #fff;
+            border: none;
+            padding: 0.75em 1.5em;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .info-section {
+            background: #f1f1f1;
+            padding: 1.5em;
+            border-radius: 8px;
+            margin-bottom: 2em;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1em;
+        }
+    </style>
+</head>
+<body class="normal">
+    <header>
+        <img src="logo.png" alt="Zakat Aid Society Logo">
+        <h1>Zakat Aid Society</h1>
+		<nav>
+        <ul>
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="calculators.html" class="nav-link">Calculators</a></li>
+			<li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+    </header>
+    <main class="main-container">
+        <aside class="sidebar">
+            <section class="info-section">
+                <h2>Zakat on Business</h2>
+                <p>It applies to businesses that own trade goods, cash, receivables, and other business assets. If the total value of these assets exceeds the nisab for a lunar year, zakat is due at 2.5% of the total value.</p>
+            </section>
+            <section class="info-section">
+                <h2>Zakat on Income</h2>
+                <p>It is calculated on salaries, wages, and other forms of earnings. If the total income exceeds the nisab over a lunar year, zakat is due at a rate of 2.5%.</p>
+            </section>
+        </aside>
+        <div class="content-center">
+            <section>
+                <h2>Zakat Calculators</h2>
+                <p>Use our calculators to determine your zakat obligations.</p>
+                <div>
+                    <h3>Zakat on Business</h3>
+                    <form id="businessZakatForm">
+                        <label for="businessIncome">Business Income (RM):</label>
+                        <input type="text" id="businessIncome" name="businessIncome">
+                        <span id="businessIncomeError" class="error-message"></span>
+                        <button type="button" onclick="calculateBusinessZakat()">Calculate</button>
+                        <button type="button" onclick="undo()">Undo</button>
+                        <button type="button" onclick="redo()">Redo</button>
+                    </form>
+                    <p id="businessZakatResult"></p>
+                </div>
+                <div>
+                    <h3>Zakat on Income</h3>
+                    <form id="incomeZakatForm">
+                        <label for="income">Income (RM):</label>
+                        <input type="text" id="income" name="income">
+                        <span id="incomeError" class="error-message"></span>
+                        <button type="button" onclick="calculateIncomeZakat()">Calculate</button>
+                        <button type="button" onclick="undo()">Undo</button>
+                        <button type="button" onclick="redo()">Redo</button>
+                    </form>
+                    <p id="incomeZakatResult"></p>
+                </div>
+                <div>
+                    <h3>Zakat on Gold</h3>
+                    <form id="goldZakatForm">
+                        <label for="goldWeight">Gold Weight (grams):</label>
+                        <input type="text" id="goldWeight" name="goldWeight">
+                        <span id="goldWeightError" class="error-message"></span>
+                        <button type="button" onclick="calculateGoldZakat()">Calculate</button>
+                        <button type="button" onclick="undo()">Undo</button>
+                        <button type="button" onclick="redo()">Redo</button>
+                    </form>
+                    <p id="goldZakatResult"></p>
+                </div>
+                <div>
+                    <h3>Zakat on Savings</h3>
+                    <form id="savingsZakatForm">
+                        <label for="savings">Savings (RM):</label>
+                        <input type="text" id="savings" name="savings">
+                        <span id="savingsError" class="error-message"></span>
+                        <button type="button" onclick="calculateSavingsZakat()">Calculate</button>
+                        <button type="button" onclick="undo()">Undo</button>
+                        <button type="button" onclick="redo()">Redo</button>
+                    </form>
+                    <p id="savingsZakatResult"></p>
+                </div>
+            </section>
+        </div>
+        <aside class="sidebar">
+            <section class="info-section">
+                <h2>Zakat on Gold</h2>
+                <p>It is a specific type of zakat that applies to gold holdings above a certain nisab (minimum threshold). If the gold owned is equal to or exceeds 85 grams, zakat is obligatory, calculated at 2.5% of the total weight of the gold.</p>
+            </section>
+            <section class="info-section">
+                <h2>Zakat on Savings</h2>
+                <p>It applies to the money kept in savings accounts, fixed deposits, and similar financial instruments. If the saved amount meets or exceeds the nisab and has been held for a lunar year, zakat is due at a rate of 2.5% of the total amount.</p>
+            </section>
+        </aside>
+    </main>
+</body>
+</html>
